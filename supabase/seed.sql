@@ -1,0 +1,27 @@
+-- ==============================================================================
+-- Vector One — Safe Seed & First Admin Bootstrap
+-- ==============================================================================
+-- Intentionally does NOT insert fake leads, assessments, or client records.
+-- Release 1 starts with an honest empty inbox in /admin.
+--
+-- To grant admin access to the designated founder account AFTER the user has
+-- been created via Supabase Dashboard -> Authentication -> Users -> Add user:
+--
+--   1. Create auth user for: billyelcie7@gmail.com (strong password, email confirmed)
+--   2. Run the SQL statement below in Supabase SQL Editor:
+--
+--   update public.profiles
+--   set role = 'admin',
+--       display_name = coalesce(nullif(display_name, ''), 'Vector One Admin')
+--   where id = (
+--     select id
+--     from auth.users
+--     where lower(email) = 'billyelcie7@gmail.com'
+--   );
+--
+--   3. Verify:
+--   select p.id, u.email, p.display_name, p.role
+--   from public.profiles p
+--   join auth.users u on u.id = p.id
+--   where lower(u.email) = 'billyelcie7@gmail.com';
+-- ==============================================================================

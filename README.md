@@ -1,36 +1,43 @@
 # Vector One
 
-Vector One is a **Business Growth & Technology Studio**. We find operational friction in real businesses, diagnose what is causing it, and design practical improvements through better processes, software, integrations, automation, and carefully applied AI.
+Vector One is a **Business Growth & Technology Studio** based in Nairobi, Kenya. We find operational friction in real businesses, diagnose what is causing it, and design practical improvements through better processes, software, integrations, automation, and carefully applied AI.
 
-## Start here
-
-This repository is the implementation source of truth. Every agent must read:
-
-1. `AGENTS.md` — execution rules and engineering quality bar.
-2. `docs/PROJECT_REQUIREMENTS.md` — what Vector One is building and what each product area must do.
-3. `docs/TECHNICAL_ARCHITECTURE.md` — selected stack, system boundaries, data model, security, and integrations.
-4. `docs/IMPLEMENTATION_STAGES.md` — sequenced delivery plan, dependencies, work packages, and acceptance gates.
-
-## Product principle
+## Operating principle
 
 **Diagnose before prescribing. Demonstrate before selling. Measure after implementing.**
 
-Vector One is not a generic AI agency, a chatbot website, or a portfolio of unrelated demos. The public platform should help a business owner recognize a problem, understand a credible approach, explore relevant work, complete a useful assessment, and start a real conversation with the team.
+## Documentation (source of truth)
 
-## Initial release
+1. `AGENTS.md` — execution rules and engineering quality bar.
+2. `docs/PROJECT_REQUIREMENTS.md` — scope, pages, copy integrity, and acceptance criteria.
+3. `docs/TECHNICAL_ARCHITECTURE.md` — stack, schema, RLS, APIs, and security rules.
+4. `docs/IMPLEMENTATION_STAGES.md` — staged delivery plan.
+5. `docs/DESIGN_SYSTEM.md` — approved color tokens, typography, and motion rules.
+6. `docs/SUPABASE_SETUP.md` — database migrations, RLS verification, and first-admin bootstrap.
 
-The first release is a polished, responsive public website and a working business-discovery system. It includes a Solutions Lab, project and insight pages, a structured Business Assessment, contact and discovery flows, and a protected internal admin area for reviewing enquiries.
+## Local development
 
-The first release is not a full CRM, multi-tenant SaaS platform, or client portal. Those are later capabilities, to be justified by actual operating needs.
+Requires Node.js (22+ recommended) and `pnpm`.
 
-## Repository state
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
 
-The repository was empty when this specification was prepared. No application code or pre-existing technology stack was available to preserve. Treat this as a greenfield starting point unless new commits have since changed that.
+Core public routes work locally immediately. To enable form persistence and `/admin` authentication, configure Supabase credentials in `.env.local` and apply `supabase/migrations/20261226000000_init_vector_one.sql` following `docs/SUPABASE_SETUP.md`.
 
-## Working agreement
+## Scripts
 
-- Build in small, reviewable stages. Do not attempt the entire roadmap in one oversized change.
-- Work on feature branches and open pull requests into `main`.
-- Keep documentation synchronized with material architecture or scope changes.
-- Do not commit secrets, fabricate client results, or present concept demos as deployed client systems.
-- A feature is not complete until its real user flow, responsive states, error states, tests, and accessibility basics have been checked.
+- `pnpm dev` — start Next.js development server
+- `pnpm typecheck` — strict TypeScript check
+- `pnpm lint` — ESLint check
+- `pnpm test` — Vitest unit & component tests
+- `pnpm test:e2e` — Playwright end-to-end checks
+- `pnpm build` — production build
+
+## Contact
+
+- Email: `vectoroneke@gmail.com`
+- Phone / WhatsApp: `+254716356483`
+- Location: Nairobi, Kenya

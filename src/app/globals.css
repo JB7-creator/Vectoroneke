@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  /* Approved Vector One brand tokens — update here to re-theme globally */
+  --brand-burgundy: #4b0e1e;
+  --brand-burgundy-deep: #340814;
+  --brand-burgundy-soft: #642133;
+  --brand-pine: #8faf8f;
+  --brand-pine-ink: #314e36;
+  --brand-pine-tint: #e7eee6;
+  --brand-cream: #f8f6ec;
+  --brand-cream-deep: #f3e6d2;
+
+  /* Semantic surfaces & inks (Tailwind v4 expects full color values) */
+  --background: var(--brand-cream);
+  --foreground: #1f1718;
+  --surface: #fffdf8;
+  --surface-muted: #f0ece0;
+  --surface-dark: var(--brand-burgundy);
+  --surface-dark-foreground: var(--brand-cream);
+  --muted-foreground: #5b524e;
+
+  --primary: var(--brand-burgundy);
+  --primary-foreground: var(--brand-cream);
+  --secondary: var(--brand-cream-deep);
+  --secondary-foreground: var(--brand-burgundy);
+  --accent: var(--brand-pine);
+  --accent-foreground: #1f1718;
+
+  --border: #ddd6c8;
+  --border-strong: #c7beae;
+  --input: #cbc2b2;
+  --ring: var(--brand-burgundy);
+
+  /* Accessible status tokens */
+  --status-success-bg: #e4efe5;
+  --status-success-fg: #214628;
+  --status-warning-bg: #f6ead4;
+  --status-warning-fg: #6b4208;
+  --status-danger-bg: #f7e4e4;
+  --status-danger-fg: #7a1c1c;
+  --status-info-bg: #e5ecef;
+  --status-info-fg: #214652;
+
+  /* Radii & layout */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --container-max: 1240px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-foreground: var(--surface-dark-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-burgundy: var(--brand-burgundy);
+  --color-burgundy-deep: var(--brand-burgundy-deep);
+  --color-burgundy-soft: var(--brand-burgundy-soft);
+  --color-pine: var(--brand-pine);
+  --color-pine-ink: var(--brand-pine-ink);
+  --color-pine-tint: var(--brand-pine-tint);
+  --color-cream: var(--brand-cream);
+  --color-cream-deep: var(--brand-cream-deep);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-fg: var(--status-success-fg);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-fg: var(--status-warning-fg);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-fg: var(--status-danger-fg);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-fg: var(--status-info-fg);
+
+  --font-sans: var(--font-albert-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-burgundy);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--brand-burgundy);
+    color: var(--brand-cream);
+  }
+}
+
+.dark-band :focus-visible {
+  outline-color: var(--brand-pine);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: var(--radius-md);
+  background: var(--brand-burgundy);
+  color: var(--brand-cream);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
