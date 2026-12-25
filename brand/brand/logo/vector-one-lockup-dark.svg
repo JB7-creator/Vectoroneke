@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="320" viewBox="0 0 1380 320" role="img" aria-labelledby="title desc">
+  <title id="title">Vector One, dark background version</title>
+  <desc id="desc">Light Vector One wordmark and V/1 monogram for use on deep burgundy surfaces.</desc>
+  <rect width="1380" height="320" fill="#4B0E1E"/>
+  <g transform="translate(28 18)">
+    <path d="M18 30h58l64 112-29 53c-7 13-20 13-28 0L18 64z" fill="#F3E6D2"/>
+    <path d="M77 30h61l76 0v52l-57 57V82h-59z" fill="#8FAF8F"/>
+    <path d="M111 194 215 30h57L166 230c-8 15-27 15-36 0z" fill="#F3E6D2"/>
+  </g>
+  <path d="M345 58v204" stroke="#8FAF8F" stroke-width="2" opacity=".8"/>
+  <g font-family="Inter, Avenir Next, Helvetica Neue, Arial, sans-serif">
+    <text x="405" y="160" font-size="104" font-weight="650" letter-spacing="3" fill="#F3E6D2">VECTOR</text>
+    <text x="828" y="160" font-size="104" font-weight="650" letter-spacing="3" fill="#8FAF8F">ONE</text>
+    <text x="410" y="216" font-size="23" font-weight="500" letter-spacing="7.2" fill="#F3E6D2">BUSINESS GROWTH &amp; TECHNOLOGY STUDIO</text>
+    <path d="M410 246h64" stroke="#8FAF8F" stroke-width="2"/>
+    <text x="491" y="253" font-size="21" font-style="italic" letter-spacing="1.7" fill="#F3E6D2" opacity=".85">Discover. Engineer. Grow.</text>
+    <path d="M790 246h64" stroke="#8FAF8F" stroke-width="2"/>
+  </g>
+</svg>
