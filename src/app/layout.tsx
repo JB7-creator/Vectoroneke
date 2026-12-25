@@ -22,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#4B0E1E",
+  themeColor: "#14100F",
 };
 
 export const metadata: Metadata = {
@@ -43,9 +43,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.descriptor}`,
     description: siteConfig.positioning,
-  },
-  icons: {
-    icon: [{ url: "/brand/vector-one-symbol.svg", type: "image/svg+xml" }],
   },
 };
 

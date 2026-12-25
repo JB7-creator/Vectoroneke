@@ -31,6 +31,8 @@ export interface SolutionEntry {
   notYetImplemented: string[];
   technologies: string[];
   validationChecklist: string[];
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export const PROJECT_STATUSES: ProjectStatus[] = [

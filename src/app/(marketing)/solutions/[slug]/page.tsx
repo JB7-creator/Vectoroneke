@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -43,35 +44,48 @@ export default async function SolutionDetailPage({
 
   return (
     <>
-      <section className="border-b border-border bg-cream-deep/45">
-        <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-10 md:py-20">
+      <section className="dark-band relative overflow-hidden border-b border-cream/10 bg-espresso text-cream">
+        {solution.imageSrc ? (
+          <Image
+            src={solution.imageSrc}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-28"
+          />
+        ) : null}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso via-espresso/85 to-espresso/75"
+        />
+        <div className="relative z-10 mx-auto max-w-[1240px] px-5 pt-32 pb-14 md:px-10 md:pt-36 md:pb-20">
           <Link
             href="/solutions"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-cream/85 hover:text-cream hover:underline underline-offset-4"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 text-pine" aria-hidden="true" />
             Back to Solutions Lab
           </Link>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <ProjectStatusBadge status={solution.status} />
-            <span className="text-xs font-medium text-pine-ink">{solution.problemCategory}</span>
-            <span className="text-xs text-muted-foreground">{solution.solutionType}</span>
+            <span className="text-xs font-medium text-pine">{solution.problemCategory}</span>
+            <span className="text-xs text-cream/70">{solution.solutionType}</span>
           </div>
 
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-[1.08] text-burgundy sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
             {solution.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
             {solution.summary}
           </p>
 
-          <div className="mt-7 rounded-[6px] border border-border-strong bg-surface p-4 text-sm text-foreground/90">
+          <div className="mt-7 rounded-[10px] border border-cream/15 bg-espresso-card/85 p-4 text-sm text-cream/90 backdrop-blur-sm">
             <p>
-              <strong className="font-semibold text-burgundy">Honest status note: </strong>
+              <strong className="font-semibold text-pine">Honest status note: </strong>
               {STATUS_DESCRIPTIONS[solution.status]} {solution.statusNote}
             </p>
-            <p className="mt-1.5 text-xs text-muted-foreground">{solution.sampleDataLabel}</p>
+            <p className="mt-1.5 text-xs text-cream/65">{solution.sampleDataLabel}</p>
           </div>
         </div>
       </section>

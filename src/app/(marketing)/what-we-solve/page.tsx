@@ -27,7 +27,7 @@ export default function WhatWeSolvePage() {
             <a
               key={area.id}
               href={`#${area.slug}`}
-              className="rounded-[4px] border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-burgundy hover:text-burgundy"
+              className="rounded-full border border-cream/25 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-cream/90 backdrop-blur-sm transition-colors hover:border-pine hover:bg-pine/20 hover:text-cream"
             >
               {area.shortLabel}
             </a>

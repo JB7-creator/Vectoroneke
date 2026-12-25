@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
-  <title id="title">Vector One symbol</title>
-  <desc id="desc">A geometric V and one monogram representing direction and forward movement.</desc>
-  <g transform="translate(12 18)">
-    <path d="M18 30h58l64 112-29 53c-7 13-20 13-28 0L18 64z" fill="#4B0E1E"/>
-    <path d="M77 30h61l76 0v52l-57 57V82h-59z" fill="#8FAF8F"/>
-    <path d="M111 194 215 30h57L166 230c-8 15-27 15-36 0z" fill="#4B0E1E"/>
-  </g>
-</svg>

@@ -25,9 +25,15 @@ export default async function AdminLoginPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-16">
       <div className="rounded-[8px] border border-border-strong bg-surface p-7 sm:p-9">
-        <Link href="/" className="inline-flex items-center gap-2.5 text-sm font-semibold text-burgundy">
-          <Image src="/brand/vector-one-symbol.svg" alt="" width={28} height={28} className="h-7 w-7" />
-          <span>VECTOR ONE</span>
+        <Link href="/" className="inline-flex items-center">
+          <Image
+            src="/brand/vector-one-compact-dark.png"
+            alt="Vector One — Business Growth & Technology"
+            width={1159}
+            height={282}
+            unoptimized
+            className="h-9 w-auto"
+          />
         </Link>
 
         <h1 className="mt-6 font-serif text-3xl text-burgundy">Internal admin sign in</h1>

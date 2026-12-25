@@ -27,13 +27,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="flex items-center gap-6">
             <Link href="/admin" className="flex items-center gap-2.5 text-sm font-semibold">
               <Image
-                src="/brand/vector-one-symbol.svg"
-                alt=""
-                width={26}
-                height={26}
-                className="h-6 w-6 rounded-[4px] bg-cream p-0.5"
+                src="/brand/vector-one-mark-light.png"
+                alt="Vector One"
+                width={274}
+                height={286}
+                unoptimized
+                className="h-6 w-auto"
               />
-              <span>Vector One Admin</span>
+              <span>Admin</span>
             </Link>
             {auth.state === "authenticated" ? (
               <nav aria-label="Admin navigation" className="flex items-center gap-5 text-sm">

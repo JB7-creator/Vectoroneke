@@ -47,6 +47,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "Define realistic response-time expectations before adding notifications.",
       "Verify data privacy, consent wording, and retention period for customer records.",
     ],
+    imageSrc: "/images/solution-operations.jpg",
+    imageAlt: "Executive operations desk with dual monitors at twilight",
   },
   {
     slug: "structured-quote-workflow",
@@ -88,6 +90,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "Confirm which line items have fixed prices versus variable supplier quotes.",
       "Document current discount approval limits and payment terms.",
     ],
+    imageSrc: "/images/hero-executive-desk.jpg",
+    imageAlt: "Warm sunlit executive desk overlooking a modern skyline",
   },
   {
     slug: "stock-reconciliation-ledger",
@@ -128,6 +132,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "Trace how supplier deliveries, internal use, and returns are currently logged.",
       "Verify whether existing POS software already supports adjustments and exports.",
     ],
+    imageSrc: "/images/solution-retail-inventory.jpg",
+    imageAlt: "Organized retail distribution warehouse shelving aisle",
   },
   {
     slug: "ops-handoff-checklist",
@@ -168,6 +174,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "List which decisions genuinely need owner sign-off versus clear written limits.",
       "Check what tools the team already uses and actually keeps updated.",
     ],
+    imageSrc: "/images/solution-property.jpg",
+    imageAlt: "Modern slate and steel commercial office exterior at twilight",
   },
   {
     slug: "weekly-operations-digest",
@@ -208,6 +216,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "Verify whether source data is captured reliably or still relies on end-of-week memory.",
       "Agree on one person accountable for keeping source inputs clean.",
     ],
+    imageSrc: "/images/studio-architecture.jpg",
+    imageAlt: "Contemporary bronze glass and timber commercial office surrounded by pine trees",
   },
 ];
 

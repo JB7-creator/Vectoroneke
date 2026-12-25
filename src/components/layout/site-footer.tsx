@@ -3,135 +3,97 @@ import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
+const FOOTER_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Solutions", href: "/what-we-solve" },
+  { label: "Projects", href: "/solutions" },
+  { label: "How we work", href: "/how-we-work" },
+  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+] as const;
+
 export function SiteFooter() {
   const currentYear = new Date().getUTCFullYear();
 
   return (
-    <footer className="dark-band border-t border-burgundy-soft bg-burgundy text-cream">
-      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-10 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Link
-              href="/"
-              className="inline-block rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
-              aria-label={`${siteConfig.name} home`}
+    <footer className="dark-band border-t border-cream/10 bg-[#0f0b0a] text-cream">
+      <div className="mx-auto max-w-[1320px] px-5 py-12 md:px-10 md:py-14">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+            aria-label={`${siteConfig.name} home`}
+          >
+            <Image
+              src="/brand/vector-one-compact-light.png"
+              alt="Vector One — Business Growth & Technology"
+              width={1159}
+              height={282}
+              unoptimized
+              className="h-[36px] w-auto sm:h-[40px]"
+            />
+          </Link>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13px] text-cream/75"
+          >
+            {FOOTER_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-cream hover:underline underline-offset-4"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              aria-label={`Email ${siteConfig.contact.email}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/18 text-cream/80 transition-colors hover:border-pine hover:text-pine"
             >
-              <Image
-                src="/brand/vector-one-lockup-dark.svg"
-                alt="Vector One — Business Growth & Technology Studio"
-                width={310}
-                height={72}
-                className="h-auto w-[260px] sm:w-[300px]"
-              />
-            </Link>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-cream/85">
-              {siteConfig.positioning}
-            </p>
-            <p className="mt-4 font-serif text-lg italic text-pine">{siteConfig.tagline}</p>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-4">
-            <div>
-              <h2 className="text-xs font-semibold tracking-[0.06em] text-pine">Explore</h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link href="/what-we-solve" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    What we solve
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/solutions" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    Solutions lab
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/how-we-work" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    How we work
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/insights" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    Insights
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    About
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-semibold tracking-[0.06em] text-pine">Get started</h2>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link
-                    href="/business-assessment"
-                    className="text-cream/85 hover:text-cream hover:underline underline-offset-4"
-                  >
-                    Business assessment
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    Contact us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy" className="text-cream/85 hover:text-cream hover:underline underline-offset-4">
-                    Privacy &amp; data handling
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-semibold tracking-[0.06em] text-pine">Direct contact</h2>
-            <ul className="mt-4 space-y-3 text-sm text-cream/90">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pine" aria-hidden="true" />
-                <span>{siteConfig.location}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-pine" aria-hidden="true" />
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="break-all hover:text-cream hover:underline underline-offset-4"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-pine" aria-hidden="true" />
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="hover:text-cream hover:underline underline-offset-4"
-                >
-                  {siteConfig.contact.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-pine" aria-hidden="true" />
-                <a
-                  href={siteConfig.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-cream hover:underline underline-offset-4"
-                >
-                  Chat on WhatsApp
-                </a>
-              </li>
-            </ul>
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={siteConfig.contact.phoneHref}
+              aria-label={`Call ${siteConfig.contact.phoneDisplay}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/18 text-cream/80 transition-colors hover:border-pine hover:text-pine"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={siteConfig.contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with Vector One on WhatsApp"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/18 text-cream/80 transition-colors hover:border-pine hover:text-pine"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-cream/15 pt-6 text-xs text-cream/75 sm:flex-row sm:items-center">
+        <div className="mt-9 flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/55 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-pine" aria-hidden="true" />
+              {siteConfig.location}
+            </span>
+            <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-cream">
+              {siteConfig.contact.email}
+            </a>
+            <a href={siteConfig.contact.phoneHref} className="hover:text-cream">
+              {siteConfig.contact.phoneDisplay}
+            </a>
+          </div>
           <p>
-            © {currentYear} {siteConfig.name}. {siteConfig.descriptor}.
+            © {currentYear} {siteConfig.name}. {siteConfig.tagline}
           </p>
-          <p>{siteConfig.operatingPrinciple}</p>
         </div>
       </div>
     </footer>

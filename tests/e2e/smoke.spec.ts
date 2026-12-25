@@ -6,10 +6,10 @@ test("home page loads cleanly with no horizontal overflow and navigates to Solut
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { name: /operational friction costs more/i }),
+    page.getByRole("heading", { name: /every business has/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /start business assessment/i }).first(),
+    page.getByRole("link", { name: /start a business assessment/i }).first(),
   ).toBeVisible();
 
   // Check zero horizontal overflow at current viewport (tested on desktop & mobile projects)

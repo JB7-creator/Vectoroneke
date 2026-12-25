@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageIntro } from "@/components/marketing/page-intro";
@@ -45,6 +46,16 @@ export default function AboutPage() {
           </div>
 
           <aside className="space-y-8 border-t border-border-strong pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-border lg:pt-0 lg:pl-10">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-espresso">
+              <Image
+                src="/images/studio-architecture.jpg"
+                alt="Modern glass and timber architectural studio exterior surrounded by pine trees"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+
             <div>
               <h2 className="text-xs font-semibold tracking-[0.06em] text-pine-ink">
                 Operating principles

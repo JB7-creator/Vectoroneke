@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectStatusBadge } from "@/components/ui/status-badge";
@@ -121,14 +122,30 @@ export function SolutionsCatalog({ items }: SolutionsCatalogProps) {
       ) : (
         <div className="mt-6 divide-y divide-border border-t border-b border-border">
           {filtered.map((item) => (
-            <article key={item.slug} className="grid gap-6 py-8 lg:grid-cols-12">
-              <div className="flex flex-col items-start gap-2.5 lg:col-span-3">
-                <ProjectStatusBadge status={item.status} />
-                <p className="text-xs font-medium text-pine-ink">{item.problemCategory}</p>
-                <p className="text-xs text-muted-foreground">{item.solutionType}</p>
+            <article key={item.slug} className="grid gap-6 py-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-3">
+                {item.imageSrc ? (
+                  <Link
+                    href={`/solutions/${item.slug}`}
+                    className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-espresso"
+                  >
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.imageAlt ?? item.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 24vw"
+                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    />
+                  </Link>
+                ) : null}
               </div>
               <div className="lg:col-span-7">
-                <h2 className="font-serif text-2xl leading-snug text-burgundy sm:text-[1.75rem]">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <ProjectStatusBadge status={item.status} />
+                  <span className="text-xs font-medium text-pine-ink">{item.problemCategory}</span>
+                  <span className="text-xs text-muted-foreground">{item.solutionType}</span>
+                </div>
+                <h2 className="mt-3 font-serif text-2xl leading-snug text-burgundy sm:text-[1.85rem]">
                   <Link
                     href={`/solutions/${item.slug}`}
                     className="hover:underline decoration-pine underline-offset-4"
@@ -136,22 +153,22 @@ export function SolutionsCatalog({ items }: SolutionsCatalogProps) {
                     {item.title}
                   </Link>
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-foreground/90">
+                <p className="mt-2 text-sm leading-relaxed text-foreground/90">
                   {item.shortProblem}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   <strong className="font-medium text-foreground">Context: </strong>
                   {item.intendedContext}
                 </p>
-                <p className="mt-2 text-xs italic text-muted-foreground">{item.sampleDataLabel}</p>
+                <p className="mt-1.5 text-xs italic text-muted-foreground">{item.sampleDataLabel}</p>
               </div>
               <div className="flex items-start lg:col-span-2 lg:justify-end">
                 <Link
                   href={`/solutions/${item.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-burgundy underline decoration-pine decoration-2 underline-offset-4 hover:text-burgundy-deep"
+                  className="v1-hairline text-sm font-medium text-burgundy"
                 >
                   Open detail
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-pine-ink" aria-hidden="true" />
                 </Link>
               </div>
             </article>

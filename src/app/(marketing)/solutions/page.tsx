@@ -20,11 +20,11 @@ export default function SolutionsPage() {
         title="Working explorations, clearly separated from live client deployments."
         description="Every entry documents a real operational bottleneck, a proposed approach, explicit boundaries, and what is not yet implemented. Release 1 launches with clearly labelled studio concepts and one platform prototype."
       >
-        <div className="grid gap-3 border-t border-border-strong pt-6 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-4 border-t border-cream/15 pt-6 sm:grid-cols-2 lg:grid-cols-5">
           {PROJECT_STATUSES.map((status) => (
             <div key={status}>
-              <p className="text-xs font-semibold text-burgundy">{status}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              <p className="text-xs font-semibold text-pine">{status}</p>
+              <p className="mt-1 text-xs leading-relaxed text-cream/70">
                 {STATUS_DESCRIPTIONS[status]}
               </p>
             </div>

@@ -52,27 +52,29 @@ export default async function InsightDetailPage({
   return (
     <>
       <article className="bg-cream">
-        <header className="border-b border-border bg-cream-deep/45">
-          <div className="mx-auto max-w-[820px] px-5 py-14 md:px-10 md:py-20">
+        <header className="dark-band border-b border-cream/10 bg-espresso text-cream">
+          <div className="mx-auto max-w-[820px] px-5 pt-32 pb-14 md:px-10 md:pt-36 md:pb-20">
             <Link
               href="/insights"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-cream/80 hover:text-cream hover:underline underline-offset-4"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 text-pine" aria-hidden="true" />
               All insights
             </Link>
 
-            <p className="mt-7 text-xs font-medium text-pine-ink">{article.category}</p>
-            <h1 className="mt-3 font-serif text-4xl leading-[1.08] text-burgundy sm:text-5xl">
+            <p className="mt-7 text-xs font-semibold tracking-[0.12em] text-pine uppercase">
+              {article.category}
+            </p>
+            <h1 className="mt-3 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl">
               {article.title}
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-cream/78 sm:text-lg">
               {article.summary}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-cream/15 pt-4 text-xs text-cream/65">
               <span>
-                <strong className="font-medium text-foreground">{article.author}</strong> —{" "}
+                <strong className="font-medium text-cream">{article.author}</strong> —{" "}
                 {article.authorRole}
               </span>
               <span>Published {formatUtcDate(article.publishedAt)}</span>
