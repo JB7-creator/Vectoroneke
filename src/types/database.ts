@@ -63,6 +63,16 @@ export type PreliminarySummary = {
     impact: { score: number | null; max: number; note: string };
     readiness: { score: number | null; max: number; note: string };
   };
+  aiEnrichment?: {
+    source: "ai_assisted";
+    provider: string;
+    model: string;
+    generatedAt: string;
+    executiveNote: string;
+    refinedRisks: string[];
+    clarifyingQuestions: string[];
+    suggestedFirstStep: string;
+  };
   disclaimer: string;
 };
 

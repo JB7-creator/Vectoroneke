@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -85,6 +86,22 @@ export default async function InsightDetailPage({
         </header>
 
         <div className="mx-auto max-w-[820px] space-y-10 px-5 py-14 md:px-10 md:py-18">
+          <figure>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-border bg-espresso">
+              <Image
+                src={article.imageSrc}
+                alt={article.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 820px) 100vw, 740px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-muted-foreground">
+              Illustrative studio photography accompanying this note.
+            </figcaption>
+          </figure>
+
           {article.content.map((section) => (
             <section key={section.heading}>
               <h2 className="font-serif text-2xl text-burgundy sm:text-3xl">{section.heading}</h2>
@@ -114,15 +131,33 @@ export default async function InsightDetailPage({
           </aside>
 
           {relatedSolution ? (
-            <div className="border-t border-border pt-8">
-              <p className="text-xs font-medium text-pine-ink">Related Solutions Lab entry</p>
-              <Link
-                href={`/solutions/${relatedSolution.slug}`}
-                className="mt-2 inline-block font-serif text-2xl text-burgundy underline decoration-pine decoration-2 underline-offset-4 hover:text-burgundy-deep"
-              >
-                {relatedSolution.title}
-              </Link>
-              <p className="mt-1.5 text-sm text-muted-foreground">{relatedSolution.shortProblem}</p>
+            <div className="grid gap-5 border-t border-border pt-8 sm:grid-cols-12 sm:items-center">
+              {relatedSolution.imageSrc ? (
+                <Link
+                  href={`/solutions/${relatedSolution.slug}`}
+                  className="group relative block aspect-[3/2] w-full overflow-hidden rounded-[10px] border border-border bg-espresso sm:col-span-4"
+                >
+                  <Image
+                    src={relatedSolution.imageSrc}
+                    alt={relatedSolution.imageAlt ?? relatedSolution.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 240px"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                </Link>
+              ) : null}
+              <div className={relatedSolution.imageSrc ? "sm:col-span-8" : "sm:col-span-12"}>
+                <p className="text-xs font-medium text-pine-ink">Related Solutions Lab entry</p>
+                <Link
+                  href={`/solutions/${relatedSolution.slug}`}
+                  className="mt-2 inline-block font-serif text-2xl text-burgundy underline decoration-pine decoration-2 underline-offset-4 hover:text-burgundy-deep"
+                >
+                  {relatedSolution.title}
+                </Link>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  {relatedSolution.shortProblem}
+                </p>
+              </div>
             </div>
           ) : null}
         </div>

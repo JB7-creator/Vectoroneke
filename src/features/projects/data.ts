@@ -90,8 +90,8 @@ export const SOLUTIONS: SolutionEntry[] = [
       "Confirm which line items have fixed prices versus variable supplier quotes.",
       "Document current discount approval limits and payment terms.",
     ],
-    imageSrc: "/images/hero-executive-desk.jpg",
-    imageAlt: "Warm sunlit executive desk overlooking a modern skyline",
+    imageSrc: "/images/hero-studio-desk.jpg",
+    imageAlt: "Golden-hour Nairobi studio desk with laptop, branded coffee mug, and notebooks",
   },
   {
     slug: "stock-reconciliation-ledger",

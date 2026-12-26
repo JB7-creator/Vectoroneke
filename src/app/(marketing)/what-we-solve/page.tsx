@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBand } from "@/components/marketing/cta-band";
@@ -6,6 +7,27 @@ import { PageIntro } from "@/components/marketing/page-intro";
 import { PROBLEM_AREAS } from "@/features/problems/data";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const SECTION_VISUALS: Record<
+  string,
+  { src: string; alt: string; caption: string }
+> = {
+  "lead-capture": {
+    src: "/images/workflow-review.jpg",
+    alt: "Walnut desk with open burgundy notebook sketches, laptop, coffee mug, and pen in afternoon daylight",
+    caption: "Mapping enquiries, quotes, and handoffs clearly before choosing software.",
+  },
+  "inventory-visibility": {
+    src: "/images/solution-retail-inventory.jpg",
+    alt: "Organized warm-lit retail distribution warehouse shelving aisle",
+    caption: "Clean stock routines prevent surprises at the counter and unnecessary ERP spend.",
+  },
+  "staff-handoffs": {
+    src: "/images/operations-whiteboard.jpg",
+    alt: "Timber studio strategy room with notebooks, closed laptop, and process notes on a calm cream wall",
+    caption: "Visible approval limits and handoff checklists free owners from constant routing.",
+  },
+};
 
 export const metadata: Metadata = {
   title: "What We Solve",
@@ -106,6 +128,23 @@ export default function WhatWeSolvePage() {
                   </ul>
                 </div>
               </div>
+
+              {SECTION_VISUALS[area.id] ? (
+                <figure className="lg:col-span-12">
+                  <div className="relative aspect-[21/9] w-full overflow-hidden rounded-[12px] border border-border bg-espresso sm:aspect-[24/9]">
+                    <Image
+                      src={SECTION_VISUALS[area.id]!.src}
+                      alt={SECTION_VISUALS[area.id]!.alt}
+                      fill
+                      sizes="(max-width: 1240px) 100vw, 1160px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-xs text-muted-foreground">
+                    {SECTION_VISUALS[area.id]!.caption}
+                  </figcaption>
+                </figure>
+              ) : null}
             </article>
           ))}
         </div>

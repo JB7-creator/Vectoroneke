@@ -59,7 +59,10 @@ export default function PrivacyPage() {
             <p className="mt-2">
               In Release 1, assessment summaries are generated deterministically on our server. Your
               business assessment answers are <strong>not</strong> sent to any external AI provider
-              by default. If email notifications are configured, only basic notification details are
+              by default. If optional AI-assisted summary enrichment is explicitly enabled by an
+              operator in the future after vendor privacy review, identifying fields (your name,
+              business name, email, and phone) are stripped first and only operational context is
+              shared. If email notifications are configured, only basic notification details are
               forwarded to alert our team to review the full record in the protected admin inbox.
             </p>
           </div>

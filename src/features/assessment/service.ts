@@ -1,5 +1,6 @@
 import "server-only";
 
+import { generateOptionalAiEnrichment } from "@/lib/ai/diagnostic-adapter";
 import { sendLeadNotification } from "@/lib/email/notify";
 import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
 import type { PreliminarySummary } from "@/types/database";
@@ -25,7 +26,11 @@ export async function submitAssessment(
     };
   }
 
-  const summary = buildPreliminarySummary(input);
+  const baselineSummary = buildPreliminarySummary(input);
+  const aiEnrichment = await generateOptionalAiEnrichment(input, baselineSummary);
+  const summary: PreliminarySummary = aiEnrichment
+    ? { ...baselineSummary, aiEnrichment }
+    : baselineSummary;
   const sector =
     input.businessContext.sector === "Other" && input.businessContext.sectorOther
       ? input.businessContext.sectorOther

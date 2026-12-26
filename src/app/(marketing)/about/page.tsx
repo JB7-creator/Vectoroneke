@@ -43,6 +43,21 @@ export default function AboutPage() {
               different on the surface—yet the patterns behind missed follow-ups, duplicated entry,
               and slow reporting repeat everywhere.
             </p>
+            <figure className="pt-2">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[12px] border border-border bg-espresso">
+                <Image
+                  src="/images/studio-collaboration.jpg"
+                  alt="Two East African colleagues reviewing operational workflow notes together over coffee and a laptop in a sunlit Nairobi studio"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-xs text-muted-foreground">
+                Illustrative studio photography — we trace real daily workflows alongside owners
+                and frontline teams before proposing tools.
+              </figcaption>
+            </figure>
           </div>
 
           <aside className="space-y-8 border-t border-border-strong pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-border lg:pt-0 lg:pl-10">

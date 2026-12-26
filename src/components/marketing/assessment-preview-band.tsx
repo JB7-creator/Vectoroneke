@@ -134,23 +134,15 @@ export function AssessmentPreviewBand() {
           </div>
         </div>
 
-        {/* Right authentic portrait */}
-        <div className="relative mx-auto flex w-full max-w-[360px] items-end justify-center lg:col-span-3 lg:max-w-none">
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[18px] lg:h-full lg:min-h-[420px] lg:aspect-auto lg:rounded-none">
+        {/* Right authentic portrait framed cleanly without washed-out side fades */}
+        <div className="relative mx-auto flex w-full max-w-[360px] items-center justify-center pb-14 lg:col-span-3 lg:max-w-none lg:py-16">
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-burgundy/15 bg-espresso shadow-[0_24px_56px_-26px_rgba(20,16,15,0.42)]">
             <Image
               src="/images/assessment-portrait.jpg"
               alt="Smiling East African business leader in a deep burgundy shirt inside a sunlit modern office"
               fill
               sizes="(max-width: 1024px) 360px, 28vw"
               className="object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-[#ebe3d4] to-transparent lg:block"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-12 bg-gradient-to-l from-[#ebe3d4] to-transparent lg:block"
             />
           </div>
         </div>

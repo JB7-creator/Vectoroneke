@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageIntro } from "@/components/marketing/page-intro";
 
@@ -71,6 +72,39 @@ export default function HowWeWorkPage() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-10 md:py-22">
+          <div className="mb-14 grid gap-6 md:grid-cols-2">
+            <figure>
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[12px] border border-border bg-espresso">
+                <Image
+                  src="/images/studio-collaboration.jpg"
+                  alt="Two business colleagues discussing operational notes with a laptop and coffee cups"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-xs text-muted-foreground">
+                Stages 01–02 (Discover &amp; Diagnose): listen to the people living with the
+                workflow first.
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[12px] border border-border bg-espresso">
+                <Image
+                  src="/images/operations-whiteboard.jpg"
+                  alt="Modern timber conference room with a laptop, linen notebooks, and process cards on the wall"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2.5 text-xs text-muted-foreground">
+                Stages 03–06 (Design, Pilot, Implement &amp; Improve): test bounded improvements
+                before scaling.
+              </figcaption>
+            </figure>
+          </div>
+
           <ol className="divide-y divide-border border-t border-b border-border">
             {STAGES.map((stage) => (
               <li key={stage.number} className="grid gap-6 py-10 lg:grid-cols-12">

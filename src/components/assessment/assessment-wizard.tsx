@@ -245,6 +245,28 @@ export function AssessmentWizard({ initialArea }: AssessmentWizardProps) {
           <p className="mt-2 text-sm leading-relaxed text-foreground/90">
             {summary.suggestedNextStep}
           </p>
+          {summary.aiEnrichment ? (
+            <div className="mt-5 rounded-[6px] border border-pine/40 bg-pine-tint/45 p-4 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-pine-ink">
+                  AI-assisted operational note
+                </p>
+                <span className="text-[11px] text-muted-foreground">
+                  Human review required · {summary.aiEnrichment.provider}
+                </span>
+              </div>
+              <p className="mt-2 leading-relaxed text-foreground/90">
+                {summary.aiEnrichment.executiveNote}
+              </p>
+              {summary.aiEnrichment.clarifyingQuestions.length > 0 ? (
+                <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+                  {summary.aiEnrichment.clarifyingQuestions.map((q) => (
+                    <li key={q}>— {q}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
           <p className="mt-4 rounded-[6px] border border-border bg-surface-muted p-4 text-xs leading-relaxed text-muted-foreground">
             {summary.disclaimer}
           </p>

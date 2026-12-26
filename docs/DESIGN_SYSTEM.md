@@ -34,13 +34,16 @@ Extracted pixel-faithfully from `brand/Vector One Premium Brand Identity Board.p
 - `vector-one-app-icon.png` — rounded burgundy app icon (also copied to `src/app/icon.png` favicon)
 
 ## Editorial HD Photography (`public/images/`)
-- `hero-executive-desk.jpg` — golden-hour corner executive desk overlooking skyline
+- `hero-studio-desk.jpg` — lived-in golden-hour Nairobi studio desk with walnut paneling, silver aluminum laptop, cream Vector One mug, linen & burgundy notebooks, pen, glasses, and potted olive plant by steel-framed windows
 - `studio-architecture.jpg` — bronze glass & timber commercial office with pine trees
+- `studio-collaboration.jpg` — candid sunlit Nairobi studio table collaboration with laptop, dotted notebook, and coffee cups
+- `workflow-review.jpg` — overhead-angled walnut desk still life with laptop, open burgundy notebook sketches, steaming mug, pen, and kraft folder
+- `operations-whiteboard.jpg` — calm glass-and-timber strategy room with stacked notebooks, closed laptop, and softly blurred wall process notes
 - `solution-property.jpg` — twilight slate-and-steel architectural workspace
 - `solution-retail-inventory.jpg` — warm color-graded organized warehouse aisle (licensed Pexels #4483610)
 - `solution-operations.jpg` — dusk executive operations workspace with minimal dual monitors
-- `assessment-portrait.jpg` — warm sunlit portrait of East African business leader in deep burgundy shirt
-- `cta-pine-botanical.jpg` — deep burgundy studio banner with softly lit pine/botanical edges
+- `assessment-portrait.jpg` — warm sunlit portrait of East African business leader in deep burgundy shirt (framed cleanly without pale edge fades)
+- `cta-studio-wall.jpg` — authentic dusk fluted-timber and dark mineral-plaster studio wall lit by a warm sconce beside a potted pine and olive planter
 
 ## 21st.dev Editorial Craft Primitives (`src/components/motion/editorial-reveal.tsx`)
 All motion uses the `motion` package (`motion/react`) wrapped in `<MotionConfig reducedMotion="user">`:

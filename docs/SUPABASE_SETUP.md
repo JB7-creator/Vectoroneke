@@ -56,3 +56,20 @@ Before launching publicly, verify all three identities:
 - Archive stale enquiries by setting `status = 'archived'` rather than hard deleting during routine triage.
 - For formal deletion requests under Kenya's Data Protection Act / privacy policy, locate the record by email or phone and delete from `public.leads` using a trusted SQL editor session (`assessments`, `lead_notes`, and `lead_status_events` cascade automatically).
 - Export periodic CSV backups from Supabase Table Editor or schedule `pg_dump` backups before storing critical commercial pipelines.
+
+## 8. Optional Multi-Provider AI Diagnostic Layer
+
+Release 1 runs completely without AI keys using deterministic scoring (`src/features/assessment/scoring.ts`). When you are ready to enable optional AI-assisted summaries:
+
+1. Review each provider's current data-retention and model-training policy before enabling.
+2. Add one or more server-only keys to `.env.local` (never prefix with `NEXT_PUBLIC_`):
+   - `GEMINI_API_KEY` (Google Gemini OpenAI-compatible endpoint)
+   - `GROQ_API_KEY` (Groq)
+   - `OPENROUTER_API_KEY` (OpenRouter)
+   - `NVIDIA_API_KEY` (NVIDIA NIM)
+   - `OPENCODE_API_KEY` + `OPENCODE_MODEL` (OpenCode Inference / Console)
+3. Set `AI_PROVIDER_ORDER` (default: `gemini,groq,openrouter,nvidia,opencode`).
+4. Explicitly set `AI_DIAGNOSTIC_ENABLED=true`.
+5. Confirm provider status in `/admin/settings` (only booleans and model names are displayed — never secret keys).
+
+Contact name, business name, email, and phone are stripped before calling any AI provider. If all providers fail or time out, submissions save normally with the deterministic summary.

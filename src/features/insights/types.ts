@@ -9,6 +9,8 @@ export interface InsightArticle {
   category: string;
   tags: string[];
   readingTime: string;
+  imageSrc: string;
+  imageAlt: string;
   relatedSolutionSlug?: string;
   content: Array<{
     heading: string;

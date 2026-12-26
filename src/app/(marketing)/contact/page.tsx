@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -28,6 +29,27 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-8 lg:col-span-5 lg:pl-8">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] border border-border bg-espresso">
+                <Image
+                  src="/images/hero-studio-desk.jpg"
+                  alt="Vector One Nairobi studio desk with laptop, branded coffee mug, and notebooks"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 220px"
+                  className="object-cover object-[75%_center]"
+                />
+              </div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] border border-border bg-espresso">
+                <Image
+                  src="/images/studio-collaboration.jpg"
+                  alt="Two colleagues collaborating over notes and coffee inside a sunlit studio"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 220px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
             <div className="border-t border-border-strong pt-5">
               <h2 className="text-xs font-semibold tracking-[0.06em] text-pine-ink">
                 Direct channels

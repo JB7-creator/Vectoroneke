@@ -148,27 +148,27 @@ export default function HomePage() {
        * =================================================================== */}
       <section className="dark-band relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-espresso text-cream lg:min-h-[96svh]">
         <Image
-          src="/images/hero-executive-desk.jpg"
-          alt="Golden-hour executive desk overlooking a modern city skyline"
+          src="/images/hero-studio-desk.jpg"
+          alt="Golden-hour Nairobi studio desk with a brushed-aluminum laptop, cream Vector One coffee mug, open linen and burgundy notebooks, pen, folded glasses, and potted olive plant by steel-framed windows"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center]"
+          className="object-cover object-[72%_center]"
         />
 
-        {/* Rich espresso-charcoal + subtle burgundy directional veil for razor-sharp copy */}
+        {/* Balanced directional scrim letting the lived-in desk, Vector One mug, and Nairobi window shine */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(16,12,11,0.96)_0%,rgba(20,14,13,0.88)_38%,rgba(20,14,13,0.42)_66%,rgba(20,14,13,0.18)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(16,12,11,0.88)_0%,rgba(20,14,13,0.72)_34%,rgba(20,14,13,0.22)_60%,rgba(20,14,13,0.06)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(75,14,30,0.42),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(75,14,30,0.34),transparent_52%)]"
         />
-        {/* 21st.dev subtle bottom 10-stop handover fade into espresso */}
+        {/* Subtle bottom handover fade into espresso */}
         <div
           aria-hidden="true"
-          className="v1-handover-espresso pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
+          className="v1-handover-espresso pointer-events-none absolute inset-x-0 bottom-0 h-[26%]"
         />
         <FilmGrainOverlay opacity={0.26} />
 
@@ -199,7 +199,7 @@ export default function HomePage() {
               </Link>
             </CalmFade>
 
-            <h1 className="mt-6 text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.03em] text-cream sm:text-[3.9rem] md:text-[4.6rem] lg:text-[5.2rem]">
+            <h1 className="mt-6 text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.03em] text-cream sm:text-[3.7rem] md:text-[4.25rem] lg:text-[4.55rem]">
               <MaskedReveal delay={0.08}>Every Business Has</MaskedReveal>
               <MaskedReveal delay={0.18}>
                 a Better Way <span className="text-pine">Forward.</span>
@@ -505,6 +505,18 @@ export default function HomePage() {
                 className="flex flex-col justify-between border-t border-border-strong pt-5"
               >
                 <div>
+                  <Link
+                    href={`/insights/${article.slug}`}
+                    className="group relative mb-5 block aspect-[3/2] w-full overflow-hidden rounded-[10px] border border-border bg-espresso"
+                  >
+                    <Image
+                      src={article.imageSrc}
+                      alt={article.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    />
+                  </Link>
                   <p className="text-xs font-semibold text-pine-ink">{article.category}</p>
                   <h3 className="mt-2.5 font-serif text-[1.7rem] leading-snug text-burgundy">
                     <Link

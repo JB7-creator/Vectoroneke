@@ -129,6 +129,21 @@ export default async function AdminLeadDetailPage({
                 <p className="mt-2 text-xs text-muted-foreground">
                   {assessment.preliminary_summary.suggestedNextStep}
                 </p>
+                {assessment.preliminary_summary.aiEnrichment ? (
+                  <div className="mt-4 border-t border-border pt-3 text-xs">
+                    <p className="font-semibold text-pine-ink">
+                      AI-assisted note ({assessment.preliminary_summary.aiEnrichment.provider} ·{" "}
+                      {assessment.preliminary_summary.aiEnrichment.model})
+                    </p>
+                    <p className="mt-1.5 leading-relaxed text-foreground/90">
+                      {assessment.preliminary_summary.aiEnrichment.executiveNote}
+                    </p>
+                    <p className="mt-1.5 text-muted-foreground">
+                      <strong className="font-medium text-foreground">Suggested first step: </strong>
+                      {assessment.preliminary_summary.aiEnrichment.suggestedFirstStep}
+                    </p>
+                  </div>
+                ) : null}
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2 text-xs">

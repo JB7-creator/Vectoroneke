@@ -93,6 +93,23 @@ export default async function SolutionDetailPage({
       <section className="bg-cream">
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
+            {solution.imageSrc ? (
+              <figure>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-border bg-espresso">
+                  <Image
+                    src={solution.imageSrc}
+                    alt={solution.imageAlt ?? solution.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 65vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs text-muted-foreground">
+                  {solution.sampleDataLabel}
+                </figcaption>
+              </figure>
+            ) : null}
+
             <div>
               <h2 className="font-serif text-3xl text-burgundy">Problem being explored</h2>
               <p className="mt-3 text-base leading-relaxed text-foreground/90">

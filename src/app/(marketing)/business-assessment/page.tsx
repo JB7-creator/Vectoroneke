@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { AssessmentWizard } from "@/components/assessment/assessment-wizard";
 import { PageIntro } from "@/components/marketing/page-intro";
 
@@ -31,6 +32,27 @@ export default async function BusinessAssessmentPage({
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-border bg-espresso">
+                <Image
+                  src="/images/assessment-portrait.jpg"
+                  alt="Business leader portrait inside a modern sunlit studio"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 180px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[10px] border border-border bg-espresso">
+                <Image
+                  src="/images/workflow-review.jpg"
+                  alt="Open burgundy notebook sketches beside a laptop and coffee cup on a sunlit desk"
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 180px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
             <div className="border-t border-border-strong pt-5">
               <h2 className="text-xs font-semibold tracking-[0.06em] text-burgundy">
                 What you receive

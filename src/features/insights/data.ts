@@ -17,6 +17,8 @@ export const INSIGHTS: InsightArticle[] = [
     category: "Operations",
     tags: ["Process design", "Diagnosis", "Software selection"],
     readingTime: "4 min read",
+    imageSrc: "/images/operations-whiteboard.jpg",
+    imageAlt: "Quiet timber studio strategy room with notebooks, closed laptop, and process notes softly out of focus",
     relatedSolutionSlug: "ops-handoff-checklist",
     editorialNote:
       "This note reflects Vector One's working method and observations, not a statistical study or guaranteed financial outcome.",
@@ -60,6 +62,8 @@ export const INSIGHTS: InsightArticle[] = [
     category: "Sales & Follow-Up",
     tags: ["Lead capture", "Follow-up", "Customer experience"],
     readingTime: "4 min read",
+    imageSrc: "/images/workflow-review.jpg",
+    imageAlt: "Overhead view of a sunlit walnut desk with laptop, open burgundy notebook sketches, coffee mug, and pen",
     relatedSolutionSlug: "unified-enquiry-intake",
     editorialNote:
       "No client conversion figures are cited here; every business should measure its own baseline before projecting improvements.",
@@ -102,6 +106,8 @@ export const INSIGHTS: InsightArticle[] = [
     category: "Automation & AI",
     tags: ["AI", "Automation", "Reliability"],
     readingTime: "3 min read",
+    imageSrc: "/images/studio-collaboration.jpg",
+    imageAlt: "Two East African colleagues reviewing operational notes together with coffee and a laptop in a bright studio",
     relatedSolutionSlug: "weekly-operations-digest",
     editorialNote:
       "Opinion and engineering judgment from Vector One. Any AI integration requires reviewing vendor data-retention and privacy policies first.",
