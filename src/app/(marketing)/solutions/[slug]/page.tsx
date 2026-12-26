@@ -6,13 +6,11 @@ import { ArrowLeft } from "lucide-react";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { buttonVariants } from "@/components/ui/button";
 import { ProjectStatusBadge } from "@/components/ui/status-badge";
-import { getSolutionBySlug, SOLUTIONS } from "@/features/projects/data";
+import { getPublishedSolutionBySlug } from "@/features/projects/repository";
 import { STATUS_DESCRIPTIONS } from "@/features/projects/types";
 import { cn } from "@/lib/utils";
 
-export function generateStaticParams() {
-  return SOLUTIONS.map((item) => ({ slug: item.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -20,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const solution = getSolutionBySlug(slug);
+  const solution = await getPublishedSolutionBySlug(slug);
   if (!solution) {
     return { title: "Solution not found" };
   }
@@ -37,7 +35,7 @@ export default async function SolutionDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const solution = getSolutionBySlug(slug);
+  const solution = await getPublishedSolutionBySlug(slug);
   if (!solution) {
     notFound();
   }

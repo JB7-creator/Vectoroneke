@@ -70,9 +70,17 @@ export default async function AdminLeadsPage({
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-border pb-6">
-        <p className="text-xs font-medium text-pine-ink">Inbox</p>
-        <h1 className="mt-1 font-serif text-4xl text-burgundy">Enquiries &amp; leads</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
+        <div>
+          <p className="text-xs font-medium text-pine-ink">Inbox</p>
+          <h1 className="mt-1 font-serif text-4xl text-burgundy">Enquiries &amp; leads</h1>
+        </div>
+        <a
+          href="/api/admin/export/leads"
+          className="inline-flex h-9 items-center rounded-[7px] border border-border-strong bg-surface px-3.5 text-xs font-medium text-burgundy hover:bg-cream-deep/40"
+        >
+          Export CSV
+        </a>
       </div>
 
       <form method="GET" action="/admin/leads" className="grid gap-3 sm:grid-cols-12">

@@ -4,13 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { CtaBand } from "@/components/marketing/cta-band";
-import { getInsightBySlug, INSIGHTS } from "@/features/insights/data";
-import { getSolutionBySlug } from "@/features/projects/data";
+import { getPublishedInsightBySlug } from "@/features/insights/repository";
+import { getPublishedSolutionBySlug } from "@/features/projects/repository";
 import { formatUtcDate } from "@/lib/utils";
 
-export function generateStaticParams() {
-  return INSIGHTS.map((item) => ({ slug: item.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -18,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getInsightBySlug(slug);
+  const article = await getPublishedInsightBySlug(slug);
   if (!article) return { title: "Insight not found" };
 
   return {
@@ -41,14 +39,14 @@ export default async function InsightDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getInsightBySlug(slug);
+  const article = await getPublishedInsightBySlug(slug);
   if (!article) {
     notFound();
   }
 
   const relatedSolution = article.relatedSolutionSlug
-    ? getSolutionBySlug(article.relatedSolutionSlug)
-    : undefined;
+    ? await getPublishedSolutionBySlug(article.relatedSolutionSlug)
+    : null;
 
   return (
     <>
