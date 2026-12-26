@@ -4,8 +4,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageIntro } from "@/components/marketing/page-intro";
-import { INSIGHTS } from "@/features/insights/data";
+import { getPublishedInsights } from "@/features/insights/repository";
 import { formatUtcDate } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -14,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/insights" },
 };
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const articles = await getPublishedInsights();
   return (
     <>
       <PageIntro
@@ -25,7 +28,7 @@ export default function InsightsPage() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-[1240px] divide-y divide-border px-5 py-12 md:px-10 md:py-16">
-          {INSIGHTS.map((article) => (
+          {articles.map((article) => (
             <article key={article.slug} className="grid gap-6 py-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-3">
                 <Link

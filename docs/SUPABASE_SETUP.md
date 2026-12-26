@@ -9,12 +9,26 @@ Vector One uses Supabase Postgres and Supabase Auth (`@supabase/ssr`) with Row L
 
 ## 2. Apply Migrations
 
-Paste and run `supabase/migrations/20261226000000_init_vector_one.sql` in **Supabase Dashboard → SQL Editor**, or push via the Supabase CLI:
+Run migrations in order inside **Supabase Dashboard → SQL Editor**, or push via the Supabase CLI:
+
+1. `supabase/migrations/20261226000000_init_vector_one.sql` — Initial Release 1 schema (`profiles`, `leads`, `assessments`, `lead_notes`, `lead_status_events`).
+2. `supabase/migrations/20261226183500_grant_service_role_and_authenticated.sql` — Explicit least-privilege grants.
+3. `supabase/migrations/20261226200000_expand_business_operating_platform.sql` — Additive Business Operating Platform expansion (`companies`, `contacts`, `opportunities`, `activities`, `tasks`, `media_assets`, `projects`, `project_media`, `insight_categories`, `insights`, `quotations`, `quotation_items`, `quotation_revisions`, `content_pillars`, `content_ideas`, `content_items`, `content_platform_posts`, `content_metrics`, Storage buckets, RLS, and atomic RPCs).
+4. `supabase/migrations/20261226200500_seed_approved_cms_content.sql` — Idempotent seed importing the 5 approved Solutions Lab entries, 3 approved Insights articles + categories, and Content Studio pillars (zero fake leads, clients, quotes, or metrics).
 
 ```bash
 pnpm dlx supabase link --project-ref <your-project-ref>
 pnpm dlx supabase db push
 ```
+
+### Rollback Considerations
+
+Migration `20261226200000` is strictly additive and preserves `leads` and `assessments`. Until commercial data is created, rollback drops only the newly added tables in reverse dependency order (`content_metrics` → `companies`) and nullable extension columns on `leads` (`priority`, `company_id`, `contact_id`, `opportunity_id`, `converted_at`). Never drop `leads` or `assessments` in production.
+
+### Storage Buckets
+
+- `vector-one-media` (public read, 15 MB limit): published project images, article covers, approved brand assets.
+- `vector-one-private` (admin-only, 25 MB limit): internal drafts, private client files, and non-public attachments.
 
 ## 3. Configure Environment Variables
 

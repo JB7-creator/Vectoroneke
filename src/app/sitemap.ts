@@ -1,10 +1,16 @@
 import type { MetadataRoute } from "next";
-import { INSIGHTS } from "@/features/insights/data";
-import { SOLUTIONS } from "@/features/projects/data";
+import { getPublishedInsights } from "@/features/insights/repository";
+import { getPublishedSolutions } from "@/features/projects/repository";
 import { getSiteUrl } from "@/lib/site-config";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
+  const [solutions, insights] = await Promise.all([
+    getPublishedSolutions(),
+    getPublishedInsights(),
+  ]);
   const staticRoutes = [
     "",
     "/about",
@@ -23,12 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: route === "" ? 1 : route === "/business-assessment" ? 0.9 : 0.7,
     })),
-    ...SOLUTIONS.map((item) => ({
+    ...solutions.map((item) => ({
       url: `${baseUrl}/solutions/${item.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...INSIGHTS.map((article) => ({
+    ...insights.map((article) => ({
       url: `${baseUrl}/insights/${article.slug}`,
       lastModified: article.updatedAt ?? article.publishedAt,
       changeFrequency: "monthly" as const,

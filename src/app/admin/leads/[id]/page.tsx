@@ -3,11 +3,15 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { AdminGuardNotice } from "@/components/admin/admin-guard-notice";
+import { ConvertLeadDialog } from "@/components/admin/crm/convert-lead-dialog";
+import { RecordTimeline } from "@/components/admin/crm/record-timeline";
 import { LeadDetailControls } from "@/components/admin/lead-detail-controls";
 import { Badge } from "@/components/ui/badge";
 import { LeadStatusBadge } from "@/components/ui/status-badge";
 import { getOptionalAdminContext } from "@/lib/auth/admin";
+import { isMissingRelationError } from "@/lib/supabase/errors";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import type { ActivityRow } from "@/types/database";
 import { formatDateTimeNairobi } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -32,11 +36,12 @@ export default async function AdminLeadDetailPage({
   const supabase = await createServerSupabaseClient();
   if (!supabase) return <AdminGuardNotice state="unconfigured" />;
 
-  const [leadRes, assessmentRes, notesRes, eventsRes] = await Promise.all([
+  const [leadRes, assessmentRes, notesRes, eventsRes, actsRes] = await Promise.all([
     supabase.from("leads").select("*").eq("id", id).maybeSingle(),
     supabase.from("assessments").select("*").eq("lead_id", id).order("created_at", { ascending: false }).limit(1),
     supabase.from("lead_notes").select("*").eq("lead_id", id).order("created_at", { ascending: false }),
     supabase.from("lead_status_events").select("*").eq("lead_id", id).order("created_at", { ascending: false }),
+    supabase.from("activities").select("*").eq("lead_id", id).order("occurred_at", { ascending: false }),
   ]);
 
   if (leadRes.error || !leadRes.data) {
@@ -47,6 +52,9 @@ export default async function AdminLeadDetailPage({
   const assessment = assessmentRes.data?.[0] ?? null;
   const notes = notesRes.data ?? [];
   const events = eventsRes.data ?? [];
+  const crmReady = !isMissingRelationError(actsRes.error);
+  const activities: ActivityRow[] = crmReady ? (actsRes.data ?? []) : [];
+  const alreadyConverted = Boolean(lead.company_id || lead.contact_id || lead.opportunity_id);
 
   return (
     <div className="space-y-8">
@@ -59,13 +67,50 @@ export default async function AdminLeadDetailPage({
           Back to leads
         </Link>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <h1 className="font-serif text-4xl text-burgundy">{lead.contact_name}</h1>
-          <LeadStatusBadge status={lead.status} />
-          <Badge variant="neutral">{lead.source}</Badge>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-serif text-4xl text-burgundy">{lead.contact_name}</h1>
+            <LeadStatusBadge status={lead.status} />
+            <Badge variant="neutral">{lead.source}</Badge>
+            {lead.priority ? (
+              <Badge variant={lead.priority === "urgent" ? "danger" : lead.priority === "high" ? "warning" : "muted"} className="capitalize">
+                {lead.priority} priority
+              </Badge>
+            ) : null}
+          </div>
+
+          {crmReady ? (
+            <ConvertLeadDialog
+              leadId={lead.id}
+              defaultCompanyName={lead.business_name ?? ""}
+              defaultIndustry={lead.sector ?? ""}
+              defaultOpportunityTitle={`${lead.business_name ?? lead.contact_name} — ${lead.problem_category ?? "Advisory"}`}
+              alreadyConverted={alreadyConverted}
+            />
+          ) : null}
         </div>
         {lead.business_name ? (
           <p className="mt-1 text-base text-muted-foreground">{lead.business_name}</p>
+        ) : null}
+        {alreadyConverted ? (
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-[8px] border border-pine-ink/25 bg-pine-tint px-4 py-2.5 text-xs text-pine-ink">
+            <span className="font-semibold">Converted to CRM:</span>
+            {lead.company_id ? (
+              <Link href={`/admin/crm/companies/${lead.company_id}`} className="underline underline-offset-2">
+                View company
+              </Link>
+            ) : null}
+            {lead.contact_id ? (
+              <Link href={`/admin/crm/contacts/${lead.contact_id}`} className="underline underline-offset-2">
+                View contact
+              </Link>
+            ) : null}
+            {lead.opportunity_id ? (
+              <Link href={`/admin/crm/opportunities/${lead.opportunity_id}`} className="underline underline-offset-2">
+                View opportunity
+              </Link>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
@@ -195,6 +240,16 @@ export default async function AdminLeadDetailPage({
               </ul>
             )}
           </section>
+
+          {crmReady ? (
+            <RecordTimeline
+              activities={activities}
+              leadId={lead.id}
+              companyId={lead.company_id ?? undefined}
+              contactId={lead.contact_id ?? undefined}
+              opportunityId={lead.opportunity_id ?? undefined}
+            />
+          ) : null}
 
           <section className="rounded-[6px] border border-border bg-surface p-6">
             <h2 className="font-serif text-2xl text-burgundy">Status history</h2>

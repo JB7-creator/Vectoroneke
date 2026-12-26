@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { SolutionsCatalog } from "@/components/marketing/solutions-catalog";
-import { SOLUTIONS } from "@/features/projects/data";
+import { getPublishedSolutions } from "@/features/projects/repository";
 import { PROJECT_STATUSES, STATUS_DESCRIPTIONS } from "@/features/projects/types";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Solutions Lab",
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/solutions" },
 };
 
-export default function SolutionsPage() {
+export default async function SolutionsPage() {
+  const solutions = await getPublishedSolutions();
   return (
     <>
       <PageIntro
@@ -34,7 +37,7 @@ export default function SolutionsPage() {
 
       <section className="bg-cream">
         <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-10 md:py-20">
-          <SolutionsCatalog items={SOLUTIONS} />
+          <SolutionsCatalog items={solutions} />
         </div>
       </section>
 
