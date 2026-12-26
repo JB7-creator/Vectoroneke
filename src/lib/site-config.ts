@@ -27,7 +27,55 @@ export const siteConfig = {
   ] as const,
 } as const;
 
+function normalizeOrigin(raw: string): string | null {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed) return null;
+
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : trimmed.startsWith("localhost") || trimmed.startsWith("127.0.0.1")
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(withScheme);
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolves the canonical public origin safely across local dev, Vercel Preview,
+ * Vercel Production (before custom domain is attached), and custom production domains.
+ */
 export function getSiteUrl(): string {
-  const raw = process.env.SITE_URL || "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
+  const explicit = process.env.SITE_URL?.trim();
+  const isVercelProd = process.env.VERCEL_ENV === "production";
+
+  // Ignore localhost SITE_URL when deployed on Vercel so canonicals/sitemaps never point to localhost.
+  if (explicit) {
+    const normalized = normalizeOrigin(explicit);
+    const isLocal = normalized?.includes("localhost") || normalized?.includes("127.0.0.1");
+    if (normalized && (!process.env.VERCEL || !isLocal)) {
+      return normalized;
+    }
+  }
+
+  if (isVercelProd && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    const prod = normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+    if (prod) return prod;
+  }
+
+  if (process.env.VERCEL_URL) {
+    const preview = normalizeOrigin(process.env.VERCEL_URL);
+    if (preview) return preview;
+  }
+
+  return "http://localhost:3000";
+}
+
+export function isCustomProductionDomainSet(): boolean {
+  const url = getSiteUrl();
+  return !url.includes("localhost") && !url.includes("127.0.0.1") && !url.endsWith(".vercel.app");
 }

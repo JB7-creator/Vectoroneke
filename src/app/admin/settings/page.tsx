@@ -5,7 +5,7 @@ import { signOutAdmin } from "@/features/leads/admin-actions";
 import { Button } from "@/components/ui/button";
 import { getAiLayerStatus } from "@/lib/ai/providers";
 import { getOptionalAdminContext } from "@/lib/auth/admin";
-import { getEmailProviderEnv } from "@/lib/env";
+import { getDeploymentReadiness } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Account & Settings",
@@ -21,7 +21,7 @@ export default async function AdminSettingsPage() {
     return <AdminGuardNotice state={auth.state} email={auth.state === "forbidden" ? auth.email : undefined} />;
   }
 
-  const emailConfigured = getEmailProviderEnv() !== null;
+  const readiness = getDeploymentReadiness();
   const aiStatus = getAiLayerStatus();
 
   return (
@@ -46,9 +46,22 @@ export default async function AdminSettingsPage() {
             <dd className="mt-0.5 font-medium uppercase">{auth.context.profile.role}</dd>
           </div>
           <div>
+            <dt className="text-xs text-muted-foreground">Resolved site URL</dt>
+            <dd className="mt-0.5 font-mono text-xs">
+              {readiness.siteUrl}{" "}
+              <span className="font-sans text-muted-foreground">
+                ({readiness.customDomainConfigured ? "custom domain" : "pending custom domain"})
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-muted-foreground">Environment</dt>
+            <dd className="mt-0.5 capitalize">{readiness.vercelEnv}</dd>
+          </div>
+          <div>
             <dt className="text-xs text-muted-foreground">Email notification adapter</dt>
             <dd className="mt-0.5">
-              {emailConfigured
+              {readiness.emailConfigured
                 ? "Configured (notifications enabled)"
                 : "Not configured (submissions still saved in Supabase)"}
             </dd>

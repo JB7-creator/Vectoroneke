@@ -29,7 +29,9 @@ export interface AiSummaryEnrichment {
   suggestedFirstStep: string;
 }
 
-const REQUEST_TIMEOUT_MS = 8_000;
+const PER_PROVIDER_TIMEOUT_MS = 5_500;
+const TOTAL_AI_BUDGET_MS = 10_000;
+const MIN_REMAINING_BUDGET_MS = 1_500;
 
 /**
  * Strip markdown code fences if a provider wraps JSON output.
@@ -94,6 +96,7 @@ function buildSanitizedPrompt(input: FullAssessmentInput, baseline: PreliminaryS
 async function callOpenAiCompatibleProvider(
   provider: AiProviderConfig,
   prompt: string,
+  timeoutMs: number,
 ): Promise<AiEnrichmentPayload | null> {
   const url = `${provider.baseUrl}/chat/completions`;
   const headers: Record<string, string> = {
@@ -109,7 +112,7 @@ async function callOpenAiCompatibleProvider(
       body: JSON.stringify({
         model: provider.model,
         temperature: 0.2,
-        max_tokens: 550,
+        max_tokens: 900,
         messages: [
           {
             role: "system",
@@ -119,7 +122,7 @@ async function callOpenAiCompatibleProvider(
           { role: "user", content: prompt },
         ],
       }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
     if (!response.ok) {
@@ -128,10 +131,18 @@ async function callOpenAiCompatibleProvider(
     }
 
     const json = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      choices?: Array<{
+        message?: { content?: string | Array<{ text?: string }> | null };
+      }>;
     };
-    const content = json.choices?.[0]?.message?.content;
-    if (typeof content !== "string" || content.trim().length === 0) {
+    const rawContent = json.choices?.[0]?.message?.content;
+    const content =
+      typeof rawContent === "string"
+        ? rawContent
+        : Array.isArray(rawContent)
+          ? rawContent.map((part) => part.text ?? "").join("")
+          : "";
+    if (content.trim().length === 0) {
       console.warn(`[ai] Provider ${provider.id} returned empty content; failing over.`);
       return null;
     }
@@ -158,8 +169,9 @@ async function callOpenAiCompatibleProvider(
 
 /**
  * Optionally enriches a deterministic preliminary summary using the configured
- * multi-provider failover chain (Gemini, Groq, OpenRouter, NVIDIA NIM, OpenCode).
+ * multi-provider failover chain (Groq, Gemini, OpenRouter, NVIDIA NIM, OpenCode).
  *
+ * Enforces a strict total time budget so slow providers never stall assessment submission.
  * Disabled unless AI_DIAGNOSTIC_ENABLED="true".
  * Always returns null on disabled/unconfigured/failure so callers fall back cleanly
  * to the deterministic summary without failing the user submission.
@@ -178,9 +190,17 @@ export async function generateOptionalAiEnrichment(
   }
 
   const prompt = buildSanitizedPrompt(input, baseline);
+  const deadline = Date.now() + TOTAL_AI_BUDGET_MS;
 
   for (const provider of providers) {
-    const result = await callOpenAiCompatibleProvider(provider, prompt);
+    const remainingMs = deadline - Date.now();
+    if (remainingMs < MIN_REMAINING_BUDGET_MS) {
+      console.warn("[ai] Total failover budget exhausted; returning deterministic summary.");
+      break;
+    }
+
+    const timeoutMs = Math.min(PER_PROVIDER_TIMEOUT_MS, remainingMs);
+    const result = await callOpenAiCompatibleProvider(provider, prompt, timeoutMs);
     if (result) {
       return {
         source: "ai_assisted",

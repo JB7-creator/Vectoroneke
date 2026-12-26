@@ -19,7 +19,7 @@ export interface AiProviderStatus {
   baseUrl: string;
 }
 
-const DEFAULT_ORDER: AiProviderId[] = ["gemini", "groq", "openrouter", "nvidia", "opencode"];
+const DEFAULT_ORDER: AiProviderId[] = ["groq", "gemini", "openrouter", "nvidia", "opencode"];
 
 const PROVIDER_META: Record<
   AiProviderId,
@@ -32,21 +32,21 @@ const PROVIDER_META: Record<
     defaultModel: string;
   }
 > = {
-  gemini: {
-    label: "Google Gemini",
-    keyEnv: "GEMINI_API_KEY",
-    modelEnv: "GEMINI_MODEL",
-    baseUrlEnv: "GEMINI_BASE_URL",
-    defaultBaseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    defaultModel: "gemini-2.5-flash",
-  },
   groq: {
     label: "Groq",
     keyEnv: "GROQ_API_KEY",
     modelEnv: "GROQ_MODEL",
     baseUrlEnv: "GROQ_BASE_URL",
     defaultBaseUrl: "https://api.groq.com/openai/v1",
-    defaultModel: "llama-3.3-70b-versatile",
+    defaultModel: "openai/gpt-oss-120b",
+  },
+  gemini: {
+    label: "Google Gemini",
+    keyEnv: "GEMINI_API_KEY",
+    modelEnv: "GEMINI_MODEL",
+    baseUrlEnv: "GEMINI_BASE_URL",
+    defaultBaseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    defaultModel: "gemini-3.1-flash-lite",
   },
   openrouter: {
     label: "OpenRouter",
@@ -62,7 +62,7 @@ const PROVIDER_META: Record<
     modelEnv: "NVIDIA_MODEL",
     baseUrlEnv: "NVIDIA_BASE_URL",
     defaultBaseUrl: "https://integrate.api.nvidia.com/v1",
-    defaultModel: "meta/llama-3.3-70b-instruct",
+    defaultModel: "nvidia/nemotron-3.5-lightning-30b-a3b",
   },
   opencode: {
     label: "OpenCode Inference",
